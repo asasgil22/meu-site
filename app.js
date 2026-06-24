@@ -43,15 +43,9 @@ app.get("/login", (req, res) => res.render("login", { erro: null }));
 app.post("/login", (req, res) => {
   const dados = JSON.parse(fs.readFileSync("dados.json", "utf8"));
 
-  // Se a credencial existir no JSON usa ela, senão usa admin / Sog+123+#
-  const usuarioSalvo =
-    dados.credenciais && dados.credenciais.usuario
-      ? dados.credenciais.usuario
-      : "admin";
-  const senhaSalva =
-    dados.credenciais && dados.credenciais.senha
-      ? dados.credenciais.senha
-      : "Sog+123+#";
+  // Utiliza variáveis de ambiente para segurança. Define um padrão para desenvolvimento local.
+  const usuarioSalvo = process.env.ADMIN_USER || "admin";
+  const senhaSalva = process.env.ADMIN_PASS || "Sog+123+#";
 
   if (req.body.usuario === usuarioSalvo && req.body.senha === senhaSalva) {
     req.session.logado = true;
@@ -82,13 +76,6 @@ app.post("/admin", verificarAutenticacao, upload.single("foto"), (req, res) => {
   dados.telefoneExibicao = body.telefoneExibicao;
   dados.telefoneLink = body.telefoneLink;
   dados.localizacao = body.localizacao;
-
-  // Atualiza Credenciais de Login
-  if (!dados.credenciais) dados.credenciais = {};
-  if (body.novo_usuario && body.nova_senha) {
-    dados.credenciais.usuario = body.novo_usuario;
-    dados.credenciais.senha = body.nova_senha;
-  }
 
   // Se uma nova foto foi enviada, grava o caminho local no JSON
   if (req.file) {
@@ -160,6 +147,12 @@ app.post("/admin", verificarAutenticacao, upload.single("foto"), (req, res) => {
 
   fs.writeFileSync("dados.json", JSON.stringify(dados, null, 2));
   res.redirect("/");
+});
+
+// Rota de Health Check para serviços de monitoramento como o Uptime Robot
+app.get("/health", (req, res) => {
+  // Apenas responde que está tudo OK.
+  res.status(200).json({ status: "ok" });
 });
 
 const PORT = process.env.PORT || 3000;
