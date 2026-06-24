@@ -97,10 +97,7 @@
       "periodo": "Julho 2018 - Agosto 2018",
       "cargo": "Gerente Administrativo",
       "empresa": "Chorote Grill (Bogotá - Colombia)",
-      "atividades": [
-        "Gerência de compra de produtos.",
-        "Gestão de pessoas."
-      ]
+      "atividades": ["Gerência de compra de produtos.", "Gestão de pessoas."]
     },
     {
       "periodo": "Janeiro 2012 - Dezembro 2017",
@@ -229,7 +226,7 @@
       "nome": "Desenvolvimento Web (Front & Back)",
       "valor": 85
     }
-  },
+  ],
   "fotoUrl": "/uploads/perfil-1780976112632.jpeg",
   "estatisticas": [
     {
